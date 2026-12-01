@@ -11,14 +11,14 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
-import { cores, espaco } from '../../theme';
+import { cores, espaco, fonte, raio } from '../../theme';
 import { get, remover, SessaoExpirada } from '../../services/api';
 import {
   cancelarLembrete,
   listarLembretesPendentes,
   sincronizarLembretes,
 } from '../../services/lembretes';
-import { formatarDataHora } from '../../utils/dataHora';
+import { formatarData, formatarDataHora, formatarHora } from '../../utils/dataHora';
 
 // Lista de consultas agendadas (Aula 8).
 // A tela não conhece a biblioteca de notificações: o lembrete é do
@@ -183,13 +183,22 @@ export default function Consultas({ navigation }) {
             style={styles.cartao}
             onPress={() => navigation.navigate('DetalheConsulta', { consultaId: String(item.id) })}
           >
-            <Text style={styles.quando}>{formatarDataHora(item.dataHora)}</Text>
-            <Text style={styles.detalhe}>
-              Paciente: {nomes.pacientes[String(item.pacienteId)] ?? `#${item.pacienteId}`}
-            </Text>
-            <Text style={styles.detalhe}>
-              Médico(a): {nomes.medicos[String(item.medicoId)] ?? `#${item.medicoId}`}
-            </Text>
+            {/* Horário à esquerda, como numa agenda de papel: é por ele que a
+                recepção procura a consulta. */}
+            <View style={styles.linhaCartao}>
+              <View style={styles.colunaHora}>
+                <Text style={styles.hora}>{formatarHora(item.dataHora)}</Text>
+                <Text style={styles.data}>{formatarData(item.dataHora)}</Text>
+              </View>
+              <View style={styles.colunaPessoas}>
+                <Text style={styles.paciente} numberOfLines={1}>
+                  {nomes.pacientes[String(item.pacienteId)] ?? `#${item.pacienteId}`}
+                </Text>
+                <Text style={styles.detalhe} numberOfLines={1}>
+                  com {nomes.medicos[String(item.medicoId)] ?? `#${item.medicoId}`}
+                </Text>
+              </View>
+            </View>
 
             <View style={styles.acoes}>
               <TouchableOpacity
@@ -218,7 +227,7 @@ const styles = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
   centralizado: { alignItems: 'center', justifyContent: 'center', padding: espaco.lg },
   textoFraco: { marginTop: espaco.md, color: cores.textoFraco },
-  caixaErro: { backgroundColor: cores.erroClaro, borderRadius: 12, padding: espaco.md, width: '100%' },
+  caixaErro: { backgroundColor: cores.erroClaro, borderRadius: raio.cartao, padding: espaco.md, width: '100%' },
   tituloErro: { fontSize: 16, fontWeight: '700', color: cores.erro, marginBottom: espaco.sm },
   mensagemErro: { fontSize: 14, color: cores.texto, marginBottom: espaco.md },
   barraTopo: {
@@ -228,10 +237,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: espaco.md,
     paddingVertical: espaco.sm,
   },
-  link: { color: cores.primaria, fontWeight: '600', textDecorationLine: 'underline' },
+  link: { color: cores.primaria, fontWeight: '600' },
   botaoNovo: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.pilula,
     paddingHorizontal: espaco.md,
     paddingVertical: espaco.sm + 4,
   },
@@ -239,18 +248,26 @@ const styles = StyleSheet.create({
   conteudoLista: { paddingHorizontal: espaco.md, paddingBottom: espaco.lg },
   cartao: {
     backgroundColor: cores.superficie,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: cores.borda,
+    borderRadius: raio.cartao,
     padding: espaco.md,
     marginBottom: espaco.sm,
   },
-  quando: { fontSize: 16, fontWeight: '600', color: cores.texto },
+  linhaCartao: { flexDirection: 'row', alignItems: 'center' },
+  colunaHora: {
+    paddingRight: espaco.md,
+    marginRight: espaco.md,
+    borderRightWidth: 2,
+    borderRightColor: cores.halo,
+  },
+  hora: { fontFamily: fonte.marca, fontSize: 26, color: cores.primaria },
+  data: { fontSize: 12, color: cores.textoFraco, marginTop: 2 },
+  colunaPessoas: { flex: 1 },
+  paciente: { fontSize: 16, fontWeight: '600', color: cores.texto },
   detalhe: { fontSize: 13, color: cores.textoFraco, marginTop: 2 },
   acoes: { flexDirection: 'row', gap: espaco.sm, marginTop: espaco.md },
   botaoPrimario: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 4,
     alignItems: 'center',
   },
@@ -258,15 +275,15 @@ const styles = StyleSheet.create({
   botaoSecundario: {
     flex: 1,
     backgroundColor: cores.primariaClara,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 2,
     alignItems: 'center',
   },
   botaoSecundarioTexto: { color: cores.primaria, fontWeight: '600' },
   botaoPerigo: {
     flex: 1,
-    backgroundColor: cores.erroClaro,
-    borderRadius: 10,
+    backgroundColor: 'transparent',
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 2,
     alignItems: 'center',
   },

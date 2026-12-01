@@ -17,7 +17,7 @@ import {
 import { post, SessaoExpirada } from '../../services/api';
 import { criarServicoBle, MODO_SIMULADO } from '../../services/bluetooth';
 import { frequenciaPlausivel, mediaDasLeituras } from '../../services/frequenciaCardiaca';
-import { cores, espaco } from '../../theme';
+import { cores, espaco, raio } from '../../theme';
 
 // Tela de sinais vitais da pré-consulta (Aula 7, Passo 3).
 //
@@ -416,9 +416,7 @@ const styles = StyleSheet.create({
   },
   cartao: {
     backgroundColor: cores.superficie,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: cores.borda,
+    borderRadius: raio.cartao,
     padding: espaco.md,
     gap: espaco.sm,
   },
@@ -443,7 +441,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderColor: cores.borda,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     padding: espaco.md,
   },
   aparelhoNome: {
@@ -495,7 +493,7 @@ const styles = StyleSheet.create({
     backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: cores.borda,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingHorizontal: espaco.md,
     paddingVertical: espaco.sm + 4,
     fontSize: 18,
@@ -503,7 +501,7 @@ const styles = StyleSheet.create({
   },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.md,
     alignItems: 'center',
     marginTop: espaco.sm,
@@ -519,7 +517,7 @@ const styles = StyleSheet.create({
   botaoSecundario: {
     borderWidth: 1,
     borderColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 2,
     alignItems: 'center',
   },

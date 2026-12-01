@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
-import { cores, espaco } from '../../theme';
+import { cores, espaco, raio } from '../../theme';
 import {
   backgroundLigado,
   definirBackgroundLigado,
@@ -187,9 +187,7 @@ const styles = StyleSheet.create({
   cabecalho: { gap: espaco.md, marginBottom: espaco.sm },
   cartao: {
     backgroundColor: cores.superficie,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: cores.borda,
+    borderRadius: raio.cartao,
     padding: espaco.md,
     gap: espaco.xs,
   },
@@ -203,7 +201,7 @@ const styles = StyleSheet.create({
   link: { color: cores.primaria, fontWeight: '600', textDecorationLine: 'underline', marginTop: espaco.xs },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 2,
     alignItems: 'center',
     marginTop: espaco.sm,
@@ -212,7 +210,7 @@ const styles = StyleSheet.create({
   tituloLista: { fontSize: 14, fontWeight: '700', color: cores.texto },
   item: {
     backgroundColor: cores.superficie,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     borderWidth: 1,
     borderColor: cores.borda,
     padding: espaco.sm + 2,

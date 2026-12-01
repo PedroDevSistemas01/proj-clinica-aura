@@ -31,7 +31,7 @@ import {
   regiaoDaClinica,
   urlAppDeMapas,
 } from '../../services/mapaClinica';
-import { cores, espaco } from '../../theme';
+import { cores, espaco, raio } from '../../theme';
 
 // Tela "Como chegar" com mapa (Aula 12). Evolução da ComoChegar da Aula 6:
 // o mapa ocupa a parte de cima e o painel de texto fica embaixo.
@@ -495,9 +495,7 @@ const styles = StyleSheet.create({
   },
   cartao: {
     backgroundColor: cores.superficie,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: cores.borda,
+    borderRadius: raio.cartao,
     padding: espaco.md,
   },
   rotulo: {
@@ -556,7 +554,7 @@ const styles = StyleSheet.create({
   },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 4,
     alignItems: 'center',
     marginTop: espaco.md,
@@ -568,7 +566,7 @@ const styles = StyleSheet.create({
   botaoSecundario: {
     borderWidth: 1,
     borderColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm,
     alignItems: 'center',
     marginTop: espaco.md,

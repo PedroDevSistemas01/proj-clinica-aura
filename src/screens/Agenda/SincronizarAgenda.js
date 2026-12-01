@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native';
 
-import { cores, espaco } from '../../theme';
+import { cores, espaco, raio } from '../../theme';
 import { get, SessaoExpirada } from '../../services/api';
 import {
   detectarConflitos,
@@ -218,9 +218,7 @@ const styles = StyleSheet.create({
   conteudo: { padding: espaco.md, gap: espaco.md, paddingBottom: espaco.lg * 2 },
   cartao: {
     backgroundColor: cores.superficie,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: cores.borda,
+    borderRadius: raio.cartao,
     padding: espaco.md,
     gap: espaco.sm,
   },
@@ -245,7 +243,7 @@ const styles = StyleSheet.create({
   barra: { height: 10, backgroundColor: cores.primaria },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 2,
     paddingHorizontal: espaco.md,
     alignItems: 'center',

@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 
-import { cores, espaco } from '../../theme';
+import { cores, espaco, raio } from '../../theme';
 import { get, SessaoExpirada } from '../../services/api';
 import {
   avaliarTexto,
@@ -237,14 +237,14 @@ const styles = StyleSheet.create({
   conteudo: { padding: espaco.md, gap: espaco.sm, paddingBottom: espaco.lg * 2 },
   titulo: { fontSize: 18, fontWeight: '700', color: cores.texto },
   texto: { fontSize: 14, color: cores.textoFraco },
-  alerta: { backgroundColor: cores.avisoClaro, borderRadius: 10, padding: espaco.sm + 2 },
+  alerta: { backgroundColor: cores.avisoClaro, borderRadius: raio.controle, padding: espaco.sm + 2 },
   alertaTexto: { color: cores.aviso, fontSize: 13 },
   rotulo: { fontSize: 13, fontWeight: '600', color: cores.textoFraco, marginTop: espaco.sm },
   campo: {
     backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: cores.borda,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     padding: espaco.md,
     fontSize: 15,
     color: cores.texto,
@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
   opcao: { marginTop: espaco.md, gap: espaco.xs },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 4,
     alignItems: 'center',
   },

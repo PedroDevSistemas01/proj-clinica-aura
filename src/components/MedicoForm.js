@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
-import { cores, espaco } from '../theme';
+import { cores, espaco, raio } from '../theme';
 import FotoPerfil from './FotoPerfil';
 import { validarMedico } from '../regras';
 
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: cores.borda,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingHorizontal: espaco.md,
     paddingVertical: espaco.sm + 4,
     fontSize: 15,
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
   },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.md,
     alignItems: 'center',
     marginTop: espaco.sm,

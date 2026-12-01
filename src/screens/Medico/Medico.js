@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
-import { cores, espaco } from '../../theme';
+import { cores, espaco, raio, fonte } from '../../theme';
 import { get, remover, SessaoExpirada } from '../../services/api';
 
 // A partir da Aula 4 esta tela não fala mais com a rede direto: toda requisição
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
   },
   caixaErro: {
     backgroundColor: cores.erroClaro,
-    borderRadius: 12,
+    borderRadius: raio.cartao,
     padding: espaco.md,
     width: '100%',
   },
@@ -244,14 +244,14 @@ const styles = StyleSheet.create({
     backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: cores.borda,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingHorizontal: espaco.md,
     paddingVertical: espaco.sm + 2,
     color: cores.texto,
   },
   botaoNovo: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.pilula,
     paddingHorizontal: espaco.md,
     paddingVertical: espaco.sm + 4,
   },
@@ -264,18 +264,15 @@ const styles = StyleSheet.create({
     paddingBottom: espaco.lg,
   },
   cabecalhoSecao: {
-    fontSize: 13,
-    fontWeight: '700',
+    fontSize: 20,
     color: cores.primaria,
     marginTop: espaco.md,
     marginBottom: espaco.sm,
-    letterSpacing: 1,
+    fontFamily: fonte.marca,
   },
   cartao: {
     backgroundColor: cores.superficie,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: cores.borda,
+    borderRadius: raio.cartao,
     padding: espaco.md,
     marginBottom: espaco.sm,
   },
@@ -301,7 +298,7 @@ const styles = StyleSheet.create({
   },
   botaoPrimario: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 4,
     alignItems: 'center',
   },
@@ -312,7 +309,7 @@ const styles = StyleSheet.create({
   botaoSecundario: {
     flex: 1,
     backgroundColor: cores.primariaClara,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 2,
     alignItems: 'center',
   },
@@ -323,7 +320,7 @@ const styles = StyleSheet.create({
   botaoPerigo: {
     flex: 1,
     backgroundColor: cores.erroClaro,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 2,
     alignItems: 'center',
   },
