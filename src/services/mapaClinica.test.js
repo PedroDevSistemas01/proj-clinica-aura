@@ -1,6 +1,9 @@
 // Unidade — contas do mapa da clínica (Aula 12).
 import {
   DELTA_PADRAO,
+  escolherProvedorMapa,
+  htmlMapaOsm,
+  zoomDoDelta,
   enderecoEmTexto,
   regiaoDaClinica,
   urlAppDeMapas,
@@ -56,5 +59,59 @@ describe('enderecoEmTexto', () => {
         cep: '13560-042',
       })
     ).toBe('Rua Nove de Julho, 1500 - Centro, São Carlos - SP, 13560-042');
+  });
+});
+
+describe('escolherProvedorMapa (ADR 008)', () => {
+  it('Android sem chave do Google usa OpenStreetMap', () => {
+    expect(escolherProvedorMapa('android', {})).toBe('osm');
+    expect(escolherProvedorMapa('android', { googleMapsConfigurado: false })).toBe('osm');
+  });
+
+  it('Android com chave usa o mapa nativo (Google)', () => {
+    expect(escolherProvedorMapa('android', { googleMapsConfigurado: true })).toBe('nativo');
+  });
+
+  it('iOS usa o nativo (Apple Maps, sem chave)', () => {
+    expect(escolherProvedorMapa('ios', undefined)).toBe('nativo');
+  });
+
+  it('MAPA_PROVEDOR força a escolha', () => {
+    expect(escolherProvedorMapa('ios', { provedor: 'OSM' })).toBe('osm');
+    expect(escolherProvedorMapa('android', { provedor: 'nativo' })).toBe('nativo');
+    expect(escolherProvedorMapa('android', { provedor: 'outro' })).toBe('osm');
+  });
+});
+
+describe('zoomDoDelta', () => {
+  it('converte o delta do react-native-maps no zoom do Leaflet', () => {
+    expect(zoomDoDelta(0.05)).toBe(13);
+    expect(zoomDoDelta(0.01)).toBe(15);
+    expect(zoomDoDelta(0.002)).toBe(17);
+    expect(zoomDoDelta(1e-9)).toBe(19);
+  });
+});
+
+describe('htmlMapaOsm', () => {
+  const html = htmlMapaOsm({
+    clinica: PONTO,
+    zoom: 15,
+    nome: 'Clínica <Aura>',
+    endereco: "Rua D'Ouro, 1",
+    telefone: '(16) 3333-0000',
+    corClinica: '#3D2E7C',
+    corUsuario: '#E07A1C',
+  });
+
+  it('centra na clínica com o zoom pedido e usa tiles do OpenStreetMap', () => {
+    expect(html).toContain('[-22.0164652, -47.8924433]');
+    expect(html).toContain('setView(clinica, 15)');
+    expect(html).toContain('tile.openstreetmap.org');
+  });
+
+  it('escapa o texto do balão (nada de HTML vindo dos dados)', () => {
+    expect(html).toContain('Clínica &lt;Aura&gt;');
+    expect(html).toContain('Rua D&#39;Ouro, 1');
+    expect(html).not.toContain('<Aura>');
   });
 });

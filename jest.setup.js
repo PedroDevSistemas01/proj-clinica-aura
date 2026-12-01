@@ -67,3 +67,18 @@ jest.mock('react-native-maps', () => {
   const Callout = (props) => React.createElement(View, props, props.children);
   return { __esModule: true, default: MapView, Marker, Callout, __camera: camera };
 });
+
+// WebView (mapa OpenStreetMap, ADR 008): nativa. O dublê é uma View que
+// guarda os scripts injetados em __injetados.
+jest.mock('react-native-webview', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const injetados = [];
+  const WebView = React.forwardRef(function WebView(props, ref) {
+    React.useImperativeHandle(ref, () => ({
+      injectJavaScript: (js) => injetados.push(js),
+    }));
+    return React.createElement(View, props);
+  });
+  return { __esModule: true, WebView, default: WebView, __injetados: injetados };
+});

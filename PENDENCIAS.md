@@ -9,7 +9,7 @@ O código já recebe todas as chaves pelo `.env`. Passo a passo de cada conta em
 
 - [ ] **Conta Expo/EAS:** `eas login`, `eas init`, `EAS_PROJECT_ID` no `.env` e no `eas env`. Libera o development build (Bluetooth, background e push).
 - [ ] **Firebase:** `google-services.json` na raiz (fora do Git) e chave FCM V1 em `eas credentials`. Libera o push no Android.
-- [ ] **Google Cloud:** chave do Maps restrita ao pacote. O mapa já existe (Aula 12): sem a chave, ele fica cinza no build do Android.
+- [ ] **Google Cloud:** chave do Maps restrita ao pacote. Sem ela o Android mostra o OpenStreetMap (ADR 008); com ela, volta ao Google Maps.
 - [ ] **Twilio ou Zenvia (opcional):** só se a clínica quiser SMS real. `SMS_PROVEDOR` + chaves no `.env` do servidor.
 - [ ] **Primeiro `eas build --profile development --platform android`** e percorrer `docs/TESTES_APARELHO.md`, Parte E.
 
@@ -28,7 +28,7 @@ O código já recebe todas as chaves pelo `.env`. Passo a passo de cada conta em
 
 ## Precisa de conta, chave ou decisão da squad
 
-- [ ] **Chave do Google Maps (Aula 12):** conta Google Cloud com faturamento, chave restrita ao pacote do app, `GOOGLE_MAPS_API_KEY` no `.env` e no `eas env` (ADR 003), e um build novo do Android para conferir que o mapa não fica cinza. Responsável: Luiz. Passo a passo: `docs/CONTAS_E_CHAVES.md`, seção 3.
+- [ ] **Chave do Google Maps (Aula 12):** conta Google Cloud com faturamento, chave restrita ao pacote do app, `GOOGLE_MAPS_API_KEY` no `.env` e no `eas env` (ADR 003), e um build novo do Android. Enquanto isso, o Android usa o OpenStreetMap (ADR 008). Responsável: Luiz. Passo a passo: `docs/CONTAS_E_CHAVES.md`, seção 3.
 - [ ] **SMS no aparelho (Aula 13):** celular com chip para ver o app de mensagens abrir com o texto pronto. O envio pelo servidor usa um gateway **simulado**: nenhuma mensagem sai de verdade. O envio real já está integrado como opção (`SMS_PROVEDOR=twilio` ou `zenvia`, `servidor/provedores-sms.js`), mas só foi testado com respostas simuladas: falta o primeiro envio real contra o provedor.
 - [ ] **Percorrer o fluxo inteiro num aparelho (Aula 13):** a lista de `docs/aula13-problemas-fluxo.md` foi feita lendo o código e com `curl`, sem aparelho.
 - [ ] **Dividir os responsáveis (Aula 13):** a matriz de consolidação tem todos os recursos com o mesmo responsável.

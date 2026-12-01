@@ -8,7 +8,7 @@
 | Squad | proj-clinica-aura |
 | Data | 30/09/2026 |
 | Responsável pelo registro | Luiz |
-| Situação | **Aceita** (implementada na Aula 12, em 26/11/2026; a chave do Android ainda não foi criada) |
+| Situação | **Aceita** (implementada na Aula 12, em 26/11/2026; a chave do Android ainda não foi criada: até lá vale o ADR 008, OpenStreetMap no Android) |
 
 ## 1. Contexto
 

@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 import MapView, { Callout, Marker } from 'react-native-maps';
 
+import MapaOsm from '../../components/MapaOsm';
+import { lerExtra } from '../../config/ambiente';
 import { CLINICA } from '../../config/clinica';
 import { lerCoordenadasEmCache } from '../../services/localizacaoClinica';
 import {
@@ -28,6 +30,8 @@ import {
   BORDA_ENQUADRAMENTO,
   DURACAO_ANIMACAO_MS,
   enderecoEmTexto,
+  escolherProvedorMapa,
+  PROVEDOR,
   regiaoDaClinica,
   urlAppDeMapas,
 } from '../../services/mapaClinica';
@@ -48,6 +52,10 @@ import { cores, espaco, raio } from '../../theme';
 // (um View dentro do Marker custa bem mais).
 const PINO_CLINICA = cores.primaria;
 const PINO_USUARIO = '#E07A1C';
+
+// Qual mapa desenhar (ADR 008): iOS -> Apple Maps; Android -> Google Maps só
+// com chave configurada, senão OpenStreetMap (sem chave). Decidido uma vez.
+const PROVEDOR_MAPA = escolherProvedorMapa(Platform.OS, lerExtra().mapas);
 
 // Fases da localização. 'verificando' existe para não piscar "negada" para
 // quem já tinha concedido.
@@ -176,6 +184,10 @@ export default function MapaClinica() {
     }
   }
 
+  const rotuloMapa = `Mapa mostrando a localização da ${CLINICA.nome}, na ${enderecoTexto}${
+    pontoUsuario ? ', e a sua posição atual' : ''
+  }. O endereço e o telefone estão em texto logo abaixo do mapa.`;
+
   const km = posicao ? distanciaKm(posicao, destino) : null;
   const tempo = km !== null ? estimarTempo(km) : null;
 
@@ -184,44 +196,63 @@ export default function MapaClinica() {
       <View style={styles.areaMapa}>
         {/* key: se a coordenada da clínica mudar (cache do geocoding), o mapa
             remonta já centrado nela. initialRegion, nunca region controlada. */}
-        <MapView
-          key={`${latClinica},${lonClinica}`}
-          ref={mapaRef}
-          style={styles.mapa}
-          initialRegion={regiaoClinica}
-          testID="mapa-clinica"
-          accessibilityLabel={`Mapa mostrando a localização da ${CLINICA.nome}, na ${enderecoTexto}${
-            pontoUsuario ? ', e a sua posição atual' : ''
-          }. O endereço e o telefone estão em texto logo abaixo do mapa.`}
-        >
-          <Marker
-            coordinate={pontoClinica}
-            title={CLINICA.nome}
-            description={enderecoTexto}
-            pinColor={PINO_CLINICA}
-            testID="marcador-clinica"
+        {PROVEDOR_MAPA === PROVEDOR.OSM ? (
+          // Android sem chave do Google: OpenStreetMap, sem chave (ADR 008).
+          <MapaOsm
+            key={`${latClinica},${lonClinica}`}
+            ref={mapaRef}
+            style={styles.mapa}
+            clinica={pontoClinica}
+            usuario={pontoUsuario}
+            regiaoInicial={regiaoClinica}
+            nome={CLINICA.nome}
+            endereco={enderecoTexto}
+            telefone={CLINICA.telefone}
+            corClinica={PINO_CLINICA}
+            corUsuario={PINO_USUARIO}
+            testID="mapa-clinica"
+            accessible
+            accessibilityRole="image"
+            accessibilityLabel={rotuloMapa}
+          />
+        ) : (
+          <MapView
+            key={`${latClinica},${lonClinica}`}
+            ref={mapaRef}
+            style={styles.mapa}
+            initialRegion={regiaoClinica}
+            testID="mapa-clinica"
+            accessibilityLabel={rotuloMapa}
           >
-            {/* O Callout é o balão: aceita qualquer componente. title e
-                description acima continuam valendo para quem não o abre. */}
-            <Callout tooltip={false}>
-              <View style={styles.callout}>
-                <Text style={styles.calloutTitulo}>{CLINICA.nome}</Text>
-                <Text style={styles.calloutTexto}>{enderecoTexto}</Text>
-                <Text style={styles.calloutTexto}>{CLINICA.telefone}</Text>
-              </View>
-            </Callout>
-          </Marker>
-
-          {pontoUsuario && (
             <Marker
-              coordinate={pontoUsuario}
-              title="Você está aqui"
-              description="Sua posição aproximada"
-              pinColor={PINO_USUARIO}
-              testID="marcador-usuario"
-            />
-          )}
-        </MapView>
+              coordinate={pontoClinica}
+              title={CLINICA.nome}
+              description={enderecoTexto}
+              pinColor={PINO_CLINICA}
+              testID="marcador-clinica"
+            >
+              {/* O Callout é o balão: aceita qualquer componente. title e
+                  description acima continuam valendo para quem não o abre. */}
+              <Callout tooltip={false}>
+                <View style={styles.callout}>
+                  <Text style={styles.calloutTitulo}>{CLINICA.nome}</Text>
+                  <Text style={styles.calloutTexto}>{enderecoTexto}</Text>
+                  <Text style={styles.calloutTexto}>{CLINICA.telefone}</Text>
+                </View>
+              </Callout>
+            </Marker>
+
+            {pontoUsuario && (
+              <Marker
+                coordinate={pontoUsuario}
+                title="Você está aqui"
+                description="Sua posição aproximada"
+                pinColor={PINO_USUARIO}
+                testID="marcador-usuario"
+              />
+            )}
+          </MapView>
+        )}
 
         <View style={styles.botoesMapa}>
           <TouchableOpacity
@@ -278,9 +309,11 @@ export default function MapaClinica() {
 
         {/* Nota sobre a plataforma (Passo 5 do roteiro). */}
         <Text style={styles.nota} testID="nota-plataforma">
-          {Platform.OS === 'ios'
-            ? 'Mapa fornecido pelo Apple Maps.'
-            : 'Mapa fornecido pelo Google Maps.'}{' '}
+          {PROVEDOR_MAPA === PROVEDOR.OSM
+            ? 'Mapa: © colaboradores do OpenStreetMap.'
+            : Platform.OS === 'ios'
+              ? 'Mapa fornecido pelo Apple Maps.'
+              : 'Mapa fornecido pelo Google Maps.'}{' '}
           Sem internet o mapa pode ficar cinza, mas o endereço e o telefone acima continuam
           valendo.
         </Text>

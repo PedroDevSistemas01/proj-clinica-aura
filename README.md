@@ -158,6 +158,7 @@ chamam a biblioteca direto.
 | 005 | SMS: gateway só no servidor; o app nunca tem a credencial | [docs/decisoes/005-sms-confirmacao.md](docs/decisoes/005-sms-confirmacao.md) |
 | 006 | Conflitos da agenda deveriam ser verificados no servidor | [docs/decisoes/006-verificacao-de-conflitos.md](docs/decisoes/006-verificacao-de-conflitos.md) |
 | 007 | Não traçar rota dentro do app: abrir o app de mapas do aparelho | [docs/decisoes/007-rota-no-app-de-mapas.md](docs/decisoes/007-rota-no-app-de-mapas.md) |
+| 008 | OpenStreetMap no Android enquanto não houver chave do Google | [docs/decisoes/008-mapa-openstreetmap-sem-chave.md](docs/decisoes/008-mapa-openstreetmap-sem-chave.md) |
 
 ## Telas
 
@@ -204,7 +205,7 @@ mesmos nomes vão como variáveis do EAS (`eas env:create --name <NOME> --value 
 ## Testes
 
 ```bash
-npm test                 # unidade e integração (Jest + Testing Library), 113 testes
+npm test                 # unidade e integração (Jest + Testing Library), 124 testes
 npm run test:coverage    # com cobertura
 ```
 
@@ -250,19 +251,22 @@ do Android (inteiro que a loja exige que sempre suba) é controlado pelo EAS
 - confirmar o `ANDROID_PACKAGE` (não muda depois de publicar);
 - credencial FCM V1 (`eas credentials`) para o push;
 - `expo-dev-client` instalado para o perfil `development`;
-- `GOOGLE_MAPS_API_KEY` no `.env` / `eas env`: **sem ela o mapa do Android fica cinza no build** (no Expo Go funciona);
+- `GOOGLE_MAPS_API_KEY` no `.env` / `eas env`: sem ela o Android usa o OpenStreetMap (ADR 008);
 - trocar `localhost` em `src/services/api.js` pelo endereço HTTPS da API real.
 
 ## Mapa e chave do Google Maps (Aula 12)
 
 A tela **Como chegar** (`MapaClinica.js`) usa `react-native-maps`: Apple Maps
-no iOS, sem chave; Google Maps no Android. Detalhes da aula em
-[docs/aula12-mapa.md](docs/aula12-mapa.md).
+no iOS, sem chave; Google Maps no Android **quando há chave**. Sem a chave, o
+Android mostra o **OpenStreetMap** (Leaflet numa WebView, `MapaOsm.js`), que
+não pede chave nem cartão ([ADR 008](docs/decisoes/008-mapa-openstreetmap-sem-chave.md)).
+No celular da squad, o Google Maps do Expo Go apareceu cinza; o OpenStreetMap
+resolveu. `MAPA_PROVEDOR=osm|nativo` no `.env` força um dos dois. Detalhes da
+aula em [docs/aula12-mapa.md](docs/aula12-mapa.md).
 
 **Pendência explícita: a chave do Google Maps ainda não existe.** Responsável:
-Luiz (ADR 003). No Expo Go tudo funciona, porque o Expo Go traz chave própria;
-no build do Android (Aula 15), sem a nossa chave, o mapa vira um retângulo
-cinza. Procedimento em [docs/CONTAS_E_CHAVES.md](docs/CONTAS_E_CHAVES.md),
+Luiz (ADR 003). Enquanto ela não existe, o Android usa o OpenStreetMap, no
+Expo Go e no build. Com a chave, o Android volta ao Google Maps (mais fluido). Procedimento em [docs/CONTAS_E_CHAVES.md](docs/CONTAS_E_CHAVES.md),
 seção 3: Google Cloud com faturamento, Maps SDK for Android, chave restrita ao
 pacote `com.clinicaaura.app`, `GOOGLE_MAPS_API_KEY` no `.env` (fora do Git) e
 no `eas env`, e um build novo. O `app.config.js` leva o valor para
@@ -297,7 +301,7 @@ clínica". Anote aqui o que o teste no aparelho mostrar.
 | Tarefa em background exige development build e o sistema decide quando roda | No Expo Go só há sincronização manual, ao abrir e ao voltar ao app | Tela de Sincronização mostra a última atualização e permite puxar para atualizar |
 | SMS pela clínica usa gateway simulado | Nenhum SMS sai de verdade | Gateway real (ADR 005) com a chave no servidor |
 | SMS pelo aparelho exige chip | Em tablet ou emulador o botão fica desabilitado | Enviar pela clínica |
-| Chave do Google Maps ainda não existe | No build próprio do Android o mapa vira um retângulo cinza (no Expo Go e no iOS funciona) | Painel de texto com endereço, telefone e distância, e o botão "Como chegar" (app de mapas do aparelho) |
+| Chave do Google Maps ainda não existe | No Android o mapa é o OpenStreetMap numa WebView: abre mais devagar e depende do servidor de tiles do OSM | Criar a chave (ADR 003); o painel de texto e o botão "Como chegar" valem sempre |
 | Foto de perfil é só a URI do cache do aparelho | Some se o cache for limpo; não aparece em outro aparelho | Upload para o servidor (pendente) |
 | Verificação de conflitos roda no aparelho e baixa a agenda inteira | Gasta dados e bateria com agendas grandes | Mover para o servidor (ADR 006) |
 | Lembrete local é por aparelho | Consulta cancelada em outro aparelho continua avisando até sincronizar | Sincronização (Aula 11) e push de cancelamento (Aula 9) |
