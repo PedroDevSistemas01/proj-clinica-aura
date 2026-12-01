@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 
-import { cores, espaco } from '../../theme';
+import { cores, espaco, raio } from '../../theme';
 import { get, post, put, SessaoExpirada } from '../../services/api';
 import { agendarLembrete } from '../../services/lembretes';
 import { validarAgendamento } from '../../regras';
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
     backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: cores.borda,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingHorizontal: espaco.md,
     paddingVertical: espaco.sm + 4,
     fontSize: 15,
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.md,
     alignItems: 'center',
     marginTop: espaco.lg,

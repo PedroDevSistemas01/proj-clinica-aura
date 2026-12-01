@@ -13,7 +13,7 @@ import {
 import { CLINICA } from '../../config/clinica';
 import { ATRIBUICAO_OSM } from '../../services/geocoding';
 import { obterCoordenadasClinica } from '../../services/localizacaoClinica';
-import { cores, espaco } from '../../theme';
+import { cores, espaco, raio } from '../../theme';
 
 // Tela "Sobre a clínica" (Aula 5, Trilha B).
 // Mostra o endereço e as coordenadas obtidas pelo Nominatim. Na Aula 12 o
@@ -156,9 +156,7 @@ const styles = StyleSheet.create({
   },
   cartao: {
     backgroundColor: cores.superficie,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: cores.borda,
+    borderRadius: raio.cartao,
     padding: espaco.md,
   },
   rotulo: {
@@ -194,7 +192,7 @@ const styles = StyleSheet.create({
   },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 4,
     alignItems: 'center',
     marginTop: espaco.md,
@@ -206,7 +204,7 @@ const styles = StyleSheet.create({
   botaoSecundario: {
     borderWidth: 1,
     borderColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm,
     alignItems: 'center',
     marginTop: espaco.sm,

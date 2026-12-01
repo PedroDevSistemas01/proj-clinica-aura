@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
-import { cores, espaco } from '../../theme';
+import { cores, espaco, raio } from '../../theme';
 import { get, remover, SessaoExpirada } from '../../services/api';
 
 // Aula 4: toda requisição passa pelo cliente único (src/services/api.js), que
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
   },
   caixaErro: {
     backgroundColor: cores.erroClaro,
-    borderRadius: 12,
+    borderRadius: raio.cartao,
     padding: espaco.md,
     width: '100%',
   },
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   },
   botaoNovo: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.pilula,
     paddingHorizontal: espaco.md,
     paddingVertical: espaco.sm + 4,
   },
@@ -235,9 +235,7 @@ const styles = StyleSheet.create({
   },
   cartao: {
     backgroundColor: cores.superficie,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: cores.borda,
+    borderRadius: raio.cartao,
     padding: espaco.md,
     marginBottom: espaco.sm,
   },
@@ -265,7 +263,7 @@ const styles = StyleSheet.create({
   },
   botaoPrimario: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 4,
     alignItems: 'center',
   },
@@ -276,7 +274,7 @@ const styles = StyleSheet.create({
   botaoSecundario: {
     flex: 1,
     backgroundColor: cores.primariaClara,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 2,
     alignItems: 'center',
   },
@@ -287,7 +285,7 @@ const styles = StyleSheet.create({
   botaoPerigo: {
     flex: 1,
     backgroundColor: cores.erroClaro,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 2,
     alignItems: 'center',
   },

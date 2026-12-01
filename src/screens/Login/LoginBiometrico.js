@@ -10,7 +10,8 @@ import {
 import * as LocalAuthentication from 'expo-local-authentication';
 
 import { obterToken } from '../../services/sessao';
-import { cores, espaco } from '../../theme';
+import { cores, espaco, fonte, raio } from '../../theme';
+import Aura from '../../components/Aura';
 import { rotasAposEntrar } from '../../services/navegacao';
 
 // Login com biometria (Aula 6, Passo 3).
@@ -132,8 +133,9 @@ export default function LoginBiometrico({ navigation }) {
 
   return (
     <SafeAreaView style={styles.tela} testID="tela-login-biometrico">
+      <Aura tamanho={360} style={styles.aura} />
       <View style={styles.container}>
-        <Text style={styles.titulo}>Clínica Aura</Text>
+        <Text style={styles.titulo}>{'Clínica\nAura'}</Text>
         <Text style={styles.subtitulo}>Bem-vindo de volta</Text>
 
         {podeUsarBiometria ? (
@@ -187,6 +189,11 @@ const styles = StyleSheet.create({
   tela: {
     flex: 1,
     backgroundColor: cores.fundo,
+    overflow: 'hidden',
+  },
+  aura: {
+    top: -110,
+    right: -130,
   },
   container: {
     flex: 1,
@@ -194,20 +201,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: espaco.lg,
   },
   titulo: {
-    fontSize: 30,
-    fontWeight: '700',
+    fontFamily: fonte.marca,
+    fontSize: 46,
+    lineHeight: 50,
     color: cores.primaria,
+    letterSpacing: -0.5,
   },
   subtitulo: {
-    fontSize: 14,
+    fontSize: 15,
     color: cores.textoFraco,
-    marginTop: espaco.xs,
-    marginBottom: espaco.lg,
+    marginTop: espaco.sm,
+    marginBottom: espaco.xl,
   },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
-    paddingVertical: espaco.md,
+    borderRadius: raio.controle,
+    paddingVertical: espaco.md + 2,
     alignItems: 'center',
   },
   botaoDesabilitado: {
@@ -215,13 +224,13 @@ const styles = StyleSheet.create({
   },
   botaoTexto: {
     color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 16,
+    fontWeight: '600',
   },
   info: {
     backgroundColor: cores.primariaClara,
     color: cores.texto,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     padding: espaco.md,
     fontSize: 14,
   },

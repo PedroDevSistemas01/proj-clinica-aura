@@ -13,7 +13,8 @@ import {
 import { salvarToken, salvarUsuario } from '../../services/sessao';
 import { AUTH_BASE_URL } from '../../services/api';
 import { validarLogin } from '../../regras';
-import { cores, espaco } from '../../theme';
+import { cores, espaco, fonte, raio } from '../../theme';
+import Aura from '../../components/Aura';
 import { rotasAposEntrar } from '../../services/navegacao';
 
 // Tela de login (Aula 4, Passo 2).
@@ -98,8 +99,9 @@ export default function LoginScreen({ navigation }) {
         style={styles.container}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
+        <Aura tamanho={360} style={styles.aura} />
         <View style={styles.cabecalho}>
-          <Text style={styles.titulo}>Clínica Aura</Text>
+          <Text style={styles.titulo}>{'Clínica\nAura'}</Text>
           <Text style={styles.subtitulo}>Acesso restrito</Text>
         </View>
 
@@ -165,24 +167,31 @@ const styles = StyleSheet.create({
   tela: {
     flex: 1,
     backgroundColor: cores.fundo,
+    overflow: 'hidden',
   },
   container: {
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: espaco.lg,
   },
+  aura: {
+    top: -110,
+    right: -130,
+  },
   cabecalho: {
-    marginBottom: espaco.lg,
+    marginBottom: espaco.xl,
   },
   titulo: {
-    fontSize: 30,
-    fontWeight: '700',
+    fontFamily: fonte.marca,
+    fontSize: 46,
+    lineHeight: 50,
     color: cores.primaria,
+    letterSpacing: -0.5,
   },
   subtitulo: {
-    fontSize: 14,
+    fontSize: 15,
     color: cores.textoFraco,
-    marginTop: espaco.xs,
+    marginTop: espaco.sm,
   },
   grupo: {
     marginBottom: espaco.md,
@@ -190,17 +199,17 @@ const styles = StyleSheet.create({
   rotulo: {
     fontSize: 13,
     fontWeight: '600',
-    color: cores.textoFraco,
-    marginBottom: espaco.xs,
+    color: cores.texto,
+    marginBottom: espaco.xs + 2,
   },
   campo: {
     backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: cores.borda,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingHorizontal: espaco.md,
-    paddingVertical: espaco.sm + 4,
-    fontSize: 15,
+    paddingVertical: espaco.sm + 6,
+    fontSize: 16,
     color: cores.texto,
   },
   erro: {
@@ -209,8 +218,8 @@ const styles = StyleSheet.create({
   },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
-    paddingVertical: espaco.md,
+    borderRadius: raio.controle,
+    paddingVertical: espaco.md + 2,
     alignItems: 'center',
     marginTop: espaco.sm,
   },
@@ -219,8 +228,9 @@ const styles = StyleSheet.create({
   },
   botaoTexto: {
     color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 16,
+    fontWeight: '600',
+    letterSpacing: 0.2,
   },
   dica: {
     marginTop: espaco.lg,

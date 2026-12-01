@@ -31,7 +31,7 @@ import {
 import { irParaDestino, navigationRef } from './src/services/navegacao';
 import { ouvirPushRecebido } from './src/services/push';
 import { definirTarefa } from './src/services/tarefaBackground';
-import { cores } from './src/theme';
+import { cores, fonte } from './src/theme';
 
 // Aula 8, Passo 2, item 4: o handler é configurado UMA vez, no topo do
 // módulo, antes de qualquer notificação chegar com o app aberto.
@@ -95,15 +95,19 @@ export default function App() {
 
   return (
     <NavigationContainer ref={navigationRef}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <Stack.Navigator
         // Quem tem sessao guardada destranca com biometria (Aula 6); quem nao
         // tem ve o Login com e-mail e senha.
         initialRouteName={logado ? 'LoginBiometrico' : 'Login'}
+        // Cabeçalho na mesma névoa do fundo, sem sombra: a tela continua o
+        // cabeçalho em vez de ficar embaixo de uma faixa colorida.
         screenOptions={{
-          headerStyle: { backgroundColor: cores.primaria },
-          headerTintColor: '#FFFFFF',
-          headerTitleStyle: { fontWeight: '600' },
+          headerStyle: { backgroundColor: cores.fundo },
+          headerShadowVisible: false,
+          headerTintColor: cores.primaria,
+          headerTitleStyle: { fontFamily: fonte.marca, fontSize: 20, color: cores.texto },
+          headerBackTitleVisible: false,
           contentStyle: { backgroundColor: cores.fundo },
         }}
       >

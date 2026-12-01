@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
-import { cores, espaco } from '../../theme';
+import { cores, espaco, fonte, raio } from '../../theme';
 import { get, SessaoExpirada } from '../../services/api';
 import { cancelarLembrete } from '../../services/lembretes';
 import { formatarDataHora } from '../../utils/dataHora';
@@ -109,10 +109,10 @@ export default function DetalheConsulta({ route, navigation }) {
 
       {/* Aula 13: confirmação por SMS (a recepção escolhe o caminho). */}
       <TouchableOpacity
-        style={[styles.botao, styles.margem]}
+        style={[styles.botaoSecundario, styles.margem]}
         onPress={() => navigation.navigate('EnviarSms', { consulta, tipo: 'confirmacao' })}
       >
-        <Text style={styles.botaoTexto}>Enviar SMS de confirmação</Text>
+        <Text style={styles.botaoSecundarioTexto}>Enviar SMS de confirmação</Text>
       </TouchableOpacity>
     </SafeAreaView>
   );
@@ -123,23 +123,29 @@ const styles = StyleSheet.create({
   centralizado: { alignItems: 'center', justifyContent: 'center' },
   cartao: {
     backgroundColor: cores.superficie,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: cores.borda,
-    padding: espaco.md,
+    borderRadius: raio.cartao,
+    padding: espaco.lg,
+    paddingTop: espaco.sm,
   },
-  rotulo: { fontSize: 12, fontWeight: '600', color: cores.textoFraco, marginTop: espaco.md },
-  valorGrande: { fontSize: 22, fontWeight: '700', color: cores.primaria, marginTop: espaco.xs },
+  rotulo: { fontSize: 13, color: cores.textoFraco, marginTop: espaco.md + 4 },
+  valorGrande: { fontFamily: fonte.marca, fontSize: 26, color: cores.primaria, marginTop: espaco.xs },
   valor: { fontSize: 16, fontWeight: '600', color: cores.texto, marginTop: espaco.xs },
   detalhe: { fontSize: 13, color: cores.textoFraco, marginTop: 2 },
-  caixaErro: { backgroundColor: cores.erroClaro, borderRadius: 12, padding: espaco.md, width: '100%' },
+  caixaErro: { backgroundColor: cores.erroClaro, borderRadius: raio.cartao, padding: espaco.md, width: '100%' },
   mensagemErro: { fontSize: 14, color: cores.texto, marginBottom: espaco.md },
   botao: {
     backgroundColor: cores.primaria,
-    borderRadius: 10,
+    borderRadius: raio.controle,
     paddingVertical: espaco.sm + 4,
     alignItems: 'center',
   },
   margem: { marginTop: espaco.md },
+  botaoSecundario: {
+    backgroundColor: cores.primariaClara,
+    borderRadius: raio.controle,
+    paddingVertical: espaco.sm + 4,
+    alignItems: 'center',
+  },
+  botaoSecundarioTexto: { color: cores.primaria, fontWeight: '600' },
   botaoTexto: { color: '#FFFFFF', fontWeight: '600' },
 });
