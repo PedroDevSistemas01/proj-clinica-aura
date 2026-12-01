@@ -126,9 +126,22 @@ pendente.
 O `react-native-maps` é nativo: em `jest.setup.js` ele vira um dublê que
 desenha `View`s e registra as chamadas de câmera.
 
+## Depois da aula: mapa cinza no Android (01/12/2026)
+
+No celular Android do Luiz, com o Expo Go do SDK 51, o Google Maps apareceu
+como um retângulo cinza, ao contrário do que o roteiro previa. Sem a nossa
+chave, o Android passou a usar o **OpenStreetMap** (Leaflet numa WebView,
+`src/components/MapaOsm.js`), com o mesmo comportamento: região inicial (delta
+0.01 = zoom 15), balão, cores dos pinos, "Onde estou?" com enquadramento e
+"Ver a clínica" com animação. O iOS continua no Apple Maps, e o Android volta
+ao Google quando `GOOGLE_MAPS_API_KEY` existir. Decisão no ADR 008. Novos
+testes: `MapaClinica.osm.test.js` e os de `escolherProvedorMapa`,
+`zoomDoDelta` e `htmlMapaOsm`.
+
 ## Pendências desta aula
 
-- [ ] Chave do Google Maps (Google Cloud com faturamento), no `.env` e no `eas env`, e um build novo do Android para conferir que o mapa não fica cinza.
+- [ ] Chave do Google Maps (Google Cloud com faturamento), no `.env` e no `eas env`, e um build novo do Android. Até lá o Android usa o OpenStreetMap (ADR 008).
+- [ ] Conferir o OpenStreetMap no celular: tiles carregando, balão, "Onde estou?" e o aviso sem internet.
 - [ ] Percorrer a tela com TalkBack (Android) ou VoiceOver (iOS) e anotar no README o que foi corrigido.
 - [ ] Desligar o Wi-Fi e os dados, reabrir a tela e conferir que endereço, telefone e Como chegar continuam úteis.
 - [ ] Tocar em Como chegar num aparelho físico (Android e, se houver, iOS) e ver o app de mapas abrir na clínica.

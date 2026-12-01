@@ -67,7 +67,8 @@ module.exports = {
         backgroundColor: '#ffffff',
       },
       config: {
-        // Aula 12 (mapa) ainda não implementada; a chave já tem lugar certo.
+        // Chave do Google Maps (Aula 12, ADR 003). Sem ela o app usa o
+        // OpenStreetMap no Android (ver extra.mapas e ADR 008).
         googleMaps: {
           apiKey: process.env.GOOGLE_MAPS_API_KEY,
         },
@@ -89,6 +90,12 @@ module.exports = {
       bluetoothReal: process.env.BLUETOOTH_REAL || undefined,
       backgroundReal: process.env.BACKGROUND_REAL || undefined,
       lembreteTesteMinutos: process.env.LEMBRETE_TESTE_MINUTOS || undefined,
+      // Mapa (ADR 008): só diz SE a chave existe, nunca o valor dela.
+      // MAPA_PROVEDOR=osm|nativo força um dos dois; vazio = automático.
+      mapas: {
+        googleMapsConfigurado: Boolean(process.env.GOOGLE_MAPS_API_KEY),
+        provedor: process.env.MAPA_PROVEDOR || undefined,
+      },
       eas: {
         projectId: process.env.EAS_PROJECT_ID,
       },
